@@ -28,10 +28,11 @@ class MerchantProductOfferGuiRepository extends AbstractRepository implements Me
         $queryJoinTransfer = (new QueryJoinTransfer())->setJoinType(Criteria::LEFT_JOIN);
         $left = [SpyProductOfferTableMap::COL_MERCHANT_REFERENCE];
         $right = [SpyMerchantTableMap::COL_MERCHANT_REFERENCE];
+        $idMerchant = (int)$merchantProductOfferCriteriaTransfer->getIdMerchant();
 
-        if ($merchantProductOfferCriteriaTransfer->getIdMerchant()) {
+        if ($idMerchant > 0) {
             $queryJoinTransfer->setJoinType(Criteria::INNER_JOIN);
-            $left[] = $merchantProductOfferCriteriaTransfer->getIdMerchant();
+            $left[] = (string)$idMerchant;
             $right[] = SpyMerchantTableMap::COL_ID_MERCHANT;
         }
 

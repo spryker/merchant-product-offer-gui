@@ -47,7 +47,7 @@ class MerchantProductOfferTableExpander implements MerchantProductOfferTableExpa
 
     public function expandQueryCriteria(QueryCriteriaTransfer $queryCriteriaTransfer): QueryCriteriaTransfer
     {
-        $idMerchant = $this->request->get(static::URL_PARAM_ID_MERCHANT);
+        $idMerchant = (int)$this->request->query->get(static::URL_PARAM_ID_MERCHANT);
 
         return $this->merchantProductOfferGuiRepository->expandQueryCriteriaTransfer(
             $queryCriteriaTransfer,
@@ -91,7 +91,6 @@ class MerchantProductOfferTableExpander implements MerchantProductOfferTableExpa
 
     /**
      * @param array<string, mixed> $rowData
-     * @param string $key
      * @param array<string, mixed> $extensionData
      *
      * @return array<string, mixed>
